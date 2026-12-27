@@ -93,12 +93,11 @@ module.exports.filter = async (req, res, next) => {
 };
 
 module.exports.search = async (req, res) => {
-  if (input == "" || input == " " || !input || input == undefined) {
+  let input = (req.query.q || "").trim().replace(/\s+/g, " ");
+  if (!input) {
     req.flash("error", "Please enter search query!");
-    res.redirect("/listings");
+    return res.redirect("/listings");
   }
-
-  let input = req.query.q.trim().replace(/\s+/g, " ");
   let data = input.split("");
   let element = "";
   let flag = false;
